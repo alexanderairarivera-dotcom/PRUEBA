@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audisounpaz</title>
+  <meta name="description" content="Sitio sencillo, responsive y con modo oscuro.">
+  <style>
+    :root {--bg: #42758d;--text: #7e8085;--muted: #64748b;--heading: hsl(220, 84%, 49%);--primary: #14b8a6;--brand: #14b8a6;--primary-contrast: #ffffff;--card: #f5f7fb;--border: #e5e7eb}
+    body {margin: 0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";background: var(--bg);color: var(--text);line-height: 1.6}
+    .dark {--bg: #0b1220;--text: #e5e7eb;--muted: #9aa4b2;--heading: #e5e7eb;--primary: #2dd4bf;--brand: #2dd4bf;--primary-contrast: #0b1220;--card: #121a2b;--border: #1f2a44}
+    .container {max-width: 1100px;margin: 0 auto;padding: 0 1rem}
+    header {position: sticky;top: 0;background: var(--bg);border-bottom: 1px solid var(--border);z-index: 50}
+    .nav {display: flex;align-items: center;justify-content: space-between;height: 64px}
+    .brand {display: inline-flex;align-items: center;gap: .5rem;font-weight: 700;letter-spacing: .2px}
+    .brand-name {color: var(--brand)}
+    .logo {width: 36px;height: 36px;border-radius: 8px;object-fit: cover}
+    nav ul {display: flex;gap: 1rem;list-style: none;margin: 0;padding: 0}
+    nav a {text-decoration: none;color: var(--text);font-weight: 500}
+    nav a:hover {color: var(--primary)}
+    .actions {display: flex;gap: .5rem}
+    .btn {display: inline-flex;align-items: center;justify-content: center;padding: .6rem .9rem;border-radius: .6rem;border: 1px solid var(--border);background: var(--card);color: var(--text);cursor: pointer}
+    .btn.primary {background: var(--primary);border-color: var(--primary);color: var(--primary-contrast)}
+    .hero {padding: 4rem 0 3rem}
+    .hero-grid {display: grid;grid-template-columns: 1.2fr .8fr;gap: 1rem;align-items: center}
+    .hero-media img {width: 100%;border-radius: .9rem;border: 1px solid var(--border);object-fit: cover}
+    .hero h1 {font-size: clamp(2rem, 5vw, 3rem);margin: 0 0 .75rem}
+    .hero p {max-width: 680px;color: var(--muted);margin: 0 0 1.25rem}
+    .grid {display: grid;grid-template-columns: repeat(3, 1fr);gap: 1rem}
+    .card {background: var(--card);border: 1px solid var(--border);border-radius: .9rem;padding: 1rem}
+    .card img {width: 100%;height: 160px;border-radius: .6rem;object-fit: cover;border: 1px solid var(--border);margin-bottom: .75rem}
+    .card h3 {margin: 0 0 .5rem;font-size: 1.1rem}
+    .card p {margin: 0;color: var(--muted)}
+    .section {padding: 2rem 0}
+    .contact {display: grid;grid-template-columns: 1fr 1fr;gap: 1rem}
+    label {display: block;margin-bottom: .35rem}
+    input, textarea {width: 100%;padding: .7rem;border-radius: .6rem;border: 1px solid var(--border);background: var(--bg);color: var(--text)}
+    textarea {min-height: 140px;resize: vertical}
+    footer {border-top: 1px solid var(--border);padding: 1rem 0;color: var(--muted)}
+    .menu-toggle {display: none}
+    .auth-overlay {position: fixed;inset: 0;background: rgba(0,0,0,.35);display: grid;place-items: center;z-index: 100}
+    .auth-card {width: min(420px, 92vw)}
+    .tabs {display: flex;gap: .5rem;margin-bottom: 1rem}
+    .tab-btn {padding: .5rem .8rem;border-radius: .6rem;border: 1px solid var(--border);background: var(--card);color: var(--text);cursor: pointer}
+    .tab-btn.active {background: var(--primary);border-color: var(--primary);color: var(--primary-contrast)}
+    .table {width: 100%;border-collapse: collapse;border: 1px solid var(--border)}
+    .table th, .table td {border-bottom: 1px solid var(--border);padding: .6rem;text-align: left}
+    .table th {background: var(--card)}
+    .chip {display: inline-block;padding: .2rem .5rem;border-radius: .5rem;background: var(--card);border: 1px solid var(--border)}
+    .form-row {display: grid;grid-template-columns: 1fr 1fr;gap: .75rem;margin-bottom: .75rem}
+    @media (max-width: 860px) {
+      nav ul {display: none}
+      nav ul[data-open="true"] {display: flex;flex-direction: column;position: absolute;top: 64px;left: 0;right: 0;background: var(--bg);border-bottom: 1px solid var(--border);padding: .75rem 1rem}
+      .menu-toggle {display: inline-flex}
+      .grid {grid-template-columns: 1fr}
+      .hero-grid {grid-template-columns: 1fr}
+
+      .contact {grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><img class="logo" src="assets/logo.png" alt="Logo Audiosoundpaz"> <span class="brand-name">Audiosoundpaz</span></div>
+      <nav>
+        <button id="menuToggle" class="btn menu-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+        <ul id="menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#sedes">Sede</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contáctanos</a></li>
+          <li><a href="#admin">Admin</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/51964862023?text=Hola%20quisiera%20agendar%20una%20cita">Agenda una cita</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Atención a domicilio personalizada</h1>
+          <p>Agenda una cita ahora.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://wa.me/51964862023?text=Hola%20quisiera%20agendar%20una%20cita">Agendar ahora</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="https://via.placeholder.com/800x500?text=Audici%C3%B3n" alt="Imagen de atención auditiva">
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="section">
+      <h2>Amplifica tu audición</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="https://via.placeholder.com/400x240?text=Moxi+V-RS" alt="Audífono Moxi V-RS">
+          <h3>Audífono Moxi V-RS</h3>
+          <p>Bluetooth, batería recargable, pulsador multifunción.</p>
+          <a class="btn primary" href="#contacto">Lo quiero</a>
+        </article>
+        <article class="card">
+          <img src="https://via.placeholder.com/400x240?text=Stride+B-PR" alt="Audífono Stride B-PR">
+          <h3>Audífono Stride B-PR</h3>
+          <p>Bluetooth, batería recargable, pulsador multifunción.</p>
+          <a class="btn primary" href="#contacto">Lo quiero</a>
+        </article>
+        <article class="card">
+          <img src="https://via.placeholder.com/400x240?text=Stride+B-UP" alt="Audífono Stride B-UP">
+          <h3>Audífono Stride B-UP</h3>
+          <p>Bluetooth, batería 675, pulsador multifunción.</p>
+          <a class="btn primary" href="#contacto">Lo quiero</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <h2>Conoce nuestros servicios</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Evaluación auditiva</h3>
+          <p>Diagnóstico profesional para entender tu nivel de audición.</p>
+        </article>
+        <article class="card">
+          <h3>Adaptación de audífonos</h3>
+          <p>Selección y ajuste personalizados según tu estilo de vida.</p>
+        </article>
+        <article class="card">
+          <h3>Mantenimiento y limpieza</h3>
+          <p>Servicio periódico para cuidar tu equipo y rendimiento.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="sedes" class="section">
+      <h2>Ubica la sede más cerca a ti</h2>
+      <div class="card">
+        <p>Estamos ubicados en Lima y provincia.</p>
+        <a class="btn" href="#contacto">Ver más sedes</a>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section">
+      <h2>Nosotros</h2>
+      <div class="card">
+        <p>Queremos que vivas tu vida al máximo. Te acompañamos con tecnología y cuidado profesional para que no te pierdas de nada.</p>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <h2>Contacto</h2>
+      <div class="contact">
+        <form id="contactForm">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+          </div>
+          <div>
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" required></textarea>
+          </div>
+          <button class="btn primary" type="submit">Enviar</button>
+        </form>
+        <div class="card">
+          <h3>¿Necesitas algo específico?</h3>
+          <p>Cuéntanos tu idea y preparamos una propuesta a medida.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section" hidden>
+      <h2>Panel de gestión</h2>
+      <div class="actions" style="margin-bottom: .75rem">
+        <button id="logout" class="btn">Salir</button>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="citas">Citas</button>
+        <button class="tab-btn" data-tab="clientes">Clientes</button>
+        <button class="tab-btn" data-tab="productos">Productos</button>
+        <button class="tab-btn" data-tab="sedes">Sedes</button>
+      </div>
+
+      <div id="tab-citas" data-active="true">
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Nueva cita</h3>
+          <div class="form-row">
+            <input id="citaNombre" placeholder="Nombre" required>
+            <input id="citaEmail" type="email" placeholder="Email" required>
+          </div>
+          <textarea id="citaMensaje" placeholder="Mensaje" style="width:100%;margin-bottom:.75rem" required></textarea>
+          <button id="addCita" class="btn primary">Agregar</button>
+        </div>
+        <table class="table" id="citasTable">
+          <thead>
+            <tr><th>Fecha</th><th>Nombre</th><th>Email</th><th>Mensaje</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="tab-clientes" hidden>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Nuevo cliente</h3>
+          <div class="form-row">
+            <input id="clienteNombre" placeholder="Nombre" required>
+            <input id="clienteEmail" type="email" placeholder="Email" required>
+          </div>
+          <button id="addCliente" class="btn primary">Agregar</button>
+        </div>
+        <table class="table" id="clientesTable">
+          <thead>
+            <tr><th>Nombre</th><th>Email</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="tab-productos" hidden>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Nuevo producto</h3>
+          <div class="form-row">
+            <input id="productoNombre" placeholder="Nombre" required>
+            <input id="productoPrecio" type="number" placeholder="Precio" required>
+          </div>
+          <button id="addProducto" class="btn primary">Agregar</button>
+        </div>
+        <table class="table" id="productosTable">
+          <thead>
+            <tr><th>Nombre</th><th>Precio</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="tab-sedes" hidden>
+        <div class="card" style="margin-bottom:1rem;">
+          <h3>Nueva sede</h3>
+          <div class="form-row">
+            <input id="sedeNombre" placeholder="Nombre" required>
+            <input id="sedeCiudad" placeholder="Ciudad" required>
+          </div>
+          <button id="addSede" class="btn primary">Agregar</button>
+        </div>
+        <table class="table" id="sedesTable">
+          <thead>
+            <tr><th>Nombre</th><th>Ciudad</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="authModal" class="auth-overlay" hidden>
+      <div class="card auth-card">
+        <h3>Acceso administrador</h3>
+        <p style="color: var(--muted);">Ingresa la clave para ver el panel.</p>
+        <input id="adminPass" type="password" placeholder="Clave" style="width:100%;margin:.5rem 0">
+        <div class="actions">
+          <button id="authSubmit" class="btn primary">Entrar</button>
+          <button id="authCancel" class="btn">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Página Prueba. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle')
+    const menu = document.getElementById('menu')
+    const yearEl = document.getElementById('year')
+    const adminSection = document.getElementById('admin')
+    const adminLink = document.querySelector('a[href="#admin"]')
+    const authModal = document.getElementById('authModal')
+    const authSubmit = document.getElementById('authSubmit')
+    const authCancel = document.getElementById('authCancel')
+    const logoutBtn = document.getElementById('logout')
+
+    yearEl.textContent = new Date().getFullYear()
+
+    menuToggle.addEventListener('click', () => {
+      const open = menu.getAttribute('data-open') === 'true' ? 'false' : 'true'
+      menu.setAttribute('data-open', open)
+      menuToggle.setAttribute('aria-expanded', open)
+    })
+
+    const db = JSON.parse(localStorage.getItem('erp')) || { citas: [], clientes: [], productos: [], sedes: [] }
+    const save = () => localStorage.setItem('erp', JSON.stringify(db))
+
+    const renderCitas = () => {
+      const tbody = document.querySelector('#citasTable tbody')
+      tbody.innerHTML = db.citas.map(c => `
+        <tr>
+          <td>${c.fecha}</td>
+          <td>${c.nombre}</td>
+          <td>${c.email}</td>
+          <td>${c.mensaje}</td>
+          <td><span class="chip">${c.estado}</span></td>
+          <td>
+            <button class="btn" data-action="estado" data-id="${c.id}" data-value="atendida">Atendida</button>
+            <button class="btn" data-action="eliminar" data-id="${c.id}">Eliminar</button>
+          </td>
+        </tr>
+      `).join('')
+    }
+
+    const renderClientes = () => {
+      const tbody = document.querySelector('#clientesTable tbody')
+      tbody.innerHTML = db.clientes.map(c => `
+        <tr>
+          <td>${c.nombre}</td>
+          <td>${c.email}</td>
+          <td><button class="btn" data-action="del-cliente" data-id="${c.id}">Eliminar</button></td>
+        </tr>
+      `).join('')
+    }
+
+    const renderProductos = () => {
+      const tbody = document.querySelector('#productosTable tbody')
+      tbody.innerHTML = db.productos.map(p => `
+        <tr>
+          <td>${p.nombre}</td>
+          <td>${p.precio}</td>
+          <td><button class="btn" data-action="del-producto" data-id="${p.id}">Eliminar</button></td>
+        </tr>
+      `).join('')
+    }
+
+    const renderSedes = () => {
+      const tbody = document.querySelector('#sedesTable tbody')
+      tbody.innerHTML = db.sedes.map(s => `
+        <tr>
+          <td>${s.nombre}</td>
+          <td>${s.ciudad}</td>
+          <td><button class="btn" data-action="del-sede" data-id="${s.id}">Eliminar</button></td>
+        </tr>
+      `).join('')
+    }
+
+    document.getElementById('addCita').addEventListener('click', () => {
+      const nombre = document.getElementById('citaNombre').value.trim()
+      const email = document.getElementById('citaEmail').value.trim()
+      const mensaje = document.getElementById('citaMensaje').value.trim()
+      if (!nombre || !email || !mensaje) return
+      db.citas.push({ id: Date.now(), fecha: new Date().toLocaleString(), nombre, email, mensaje, estado: 'nuevo' })
+      save(); renderCitas()
+      document.getElementById('citaNombre').value = ''
+      document.getElementById('citaEmail').value = ''
+      document.getElementById('citaMensaje').value = ''
+    })
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault()
+      const nombre = document.getElementById('nombre').value.trim()
+      const email = document.getElementById('email').value.trim()
+      const mensaje = document.getElementById('mensaje').value.trim()
+      if (!nombre || !email || !mensaje) { alert('Por favor completa todos los campos.'); return }
+      db.citas.push({ id: Date.now(), fecha: new Date().toLocaleString(), nombre, email, mensaje, estado: 'nuevo' })
+      save(); renderCitas()
+      alert('¡Gracias! Te contactaremos pronto.')
+      e.target.reset()
+    })
+
+    document.getElementById('addCliente').addEventListener('click', () => {
+      const nombre = document.getElementById('clienteNombre').value.trim()
+      const email = document.getElementById('clienteEmail').value.trim()
+      if (!nombre || !email) return
+      db.clientes.push({ id: Date.now(), nombre, email })
+      save(); renderClientes()
+      document.getElementById('clienteNombre').value = ''
+      document.getElementById('clienteEmail').value = ''
+    })
+
+    document.getElementById('addProducto').addEventListener('click', () => {
+      const nombre = document.getElementById('productoNombre').value.trim()
+      const precio = document.getElementById('productoPrecio').value.trim()
+      if (!nombre || !precio) return
+      db.productos.push({ id: Date.now(), nombre, precio })
+      save(); renderProductos()
+      document.getElementById('productoNombre').value = ''
+      document.getElementById('productoPrecio').value = ''
+    })
+
+    document.getElementById('addSede').addEventListener('click', () => {
+      const nombre = document.getElementById('sedeNombre').value.trim()
+      const ciudad = document.getElementById('sedeCiudad').value.trim()
+      if (!nombre || !ciudad) return
+      db.sedes.push({ id: Date.now(), nombre, ciudad })
+      save(); renderSedes()
+      document.getElementById('sedeNombre').value = ''
+      document.getElementById('sedeCiudad').value = ''
+    })
+
+    document.getElementById('citasTable').addEventListener('click', (e) => {
+      const t = e.target
+      if (t.dataset.action === 'eliminar') {
+        db.citas = db.citas.filter(x => String(x.id) !== t.dataset.id)
+        save(); renderCitas()
+      }
+      if (t.dataset.action === 'estado') {
+        const it = db.citas.find(x => String(x.id) === t.dataset.id)
+        if (it) { it.estado = t.dataset.value; save(); renderCitas() }
+      }
+    })
+
+    document.getElementById('clientesTable').addEventListener('click', (e) => {
+      const t = e.target
+      if (t.dataset.action === 'del-cliente') {
+        db.clientes = db.clientes.filter(x => String(x.id) !== t.dataset.id)
+        save(); renderClientes()
+      }
+    })
+
+    document.getElementById('productosTable').addEventListener('click', (e) => {
+      const t = e.target
+      if (t.dataset.action === 'del-producto') {
+        db.productos = db.productos.filter(x => String(x.id) !== t.dataset.id)
+        save(); renderProductos()
+      }
+    })
+
+    document.getElementById('sedesTable').addEventListener('click', (e) => {
+      const t = e.target
+      if (t.dataset.action === 'del-sede') {
+        db.sedes = db.sedes.filter(x => String(x.id) !== t.dataset.id)
+        save(); renderSedes()
+      }
+    })
+
+    const tabButtons = document.querySelectorAll('.tab-btn')
+    const tabViews = {
+      citas: document.getElementById('tab-citas'),
+      clientes: document.getElementById('tab-clientes'),
+      productos: document.getElementById('tab-productos'),
+      sedes: document.getElementById('tab-sedes')
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'))
+      btn.classList.add('active')
+      Object.values(tabViews).forEach(v => v.hidden = true)
+      tabViews[btn.dataset.tab].hidden = false
+    }))
+
+    renderCitas(); renderClientes(); renderProductos(); renderSedes()
+
+    const AUTH_KEY = 'erp_auth'
+    const PASS = 'admin123'
+    const isAuthed = () => localStorage.getItem(AUTH_KEY) === 'true'
+    const showAuth = () => { authModal.hidden = false }
+    const hideAuth = () => { authModal.hidden = true }
+    const ensureAdminAccess = () => { adminSection.hidden = !isAuthed() }
+    ensureAdminAccess()
+
+    adminLink.addEventListener('click', (e) => {
+      if (!isAuthed()) { e.preventDefault(); showAuth() }
+    })
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#admin' && !isAuthed()) showAuth()
+    })
+    authSubmit.addEventListener('click', () => {
+      const val = document.getElementById('adminPass').value.trim()
+      if (val === PASS) { localStorage.setItem(AUTH_KEY, 'true'); ensureAdminAccess(); hideAuth(); location.hash = '#admin' }
+      else { alert('Clave incorrecta') }
+    })
+    authCancel.addEventListener('click', hideAuth)
+    logoutBtn.addEventListener('click', () => { localStorage.removeItem(AUTH_KEY); ensureAdminAccess(); alert('Sesión cerrada') })
+  </script>
+</body>
+</html>
